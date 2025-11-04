@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscribe - Anchor Dance & Fitness</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            padding: 30px 0;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .container-main {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .billing-toggle {
+            background: white;
+            border-radius: 50px;
+            padding: 5px;
+            display: inline-flex;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .billing-toggle button {
+            padding: 12px 30px;
+            border: none;
+            background: transparent;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .billing-toggle button.active {
+            background: linear-gradient(135deg, #ea3835, #f89b46);
+            color: white;
+            box-shadow: 0 4px 15px rgba(234, 56, 53, 0.3);
+        }
+        
+        .class-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .class-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .class-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ea3835, #f89b46);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            margin-right: 15px;
+        }
+        
+        .class-header h2 {
+            margin: 0;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #333;
+        }
+        
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .package-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            background: #fafafa;
+        }
+        
+        .package-card:hover {
+            border-color: #ea3835;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(234, 56, 53, 0.15);
+        }
+        
+        .package-card.selected {
+            border-color: #ea3835;
+            background: linear-gradient(135deg, rgba(234, 56, 53, 0.05), rgba(248, 155, 70, 0.05));
+            box-shadow: 0 10px 25px rgba(234, 56, 53, 0.2);
+        }
+        
+        .package-card.selected::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 30px;
+            height: 30px;
+            background: #28a745;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        
+        .package-type {
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .package-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .package-details {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .package-detail {
+            display: flex;
+            align-items: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .package-detail i {
+            width: 20px;
+            color: #ea3835;
+            margin-right: 8px;
+        }
+        
+        .package-price {
+            text-align: center;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .price-amount {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ea3835;
+        }
+        
+        .price-period {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .price-note {
+            font-size: 0.75rem;
+            color: #999;
+            margin-top: 5px;
+        }
+        
+        .customer-form {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .form-section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #ea3835;
+            box-shadow: 0 0 0 3px rgba(234, 56, 53, 0.1);
+        }
+        
+        .selected-package-summary {
+            background: linear-gradient(135deg, rgba(234, 56, 53, 0.1), rgba(248, 155, 70, 0.1));
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .summary-title {
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            color: #666;
+        }
+        
+        .summary-row.total {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #333;
+            padding-top: 10px;
+            border-top: 2px solid rgba(0,0,0,0.1);
+            margin-top: 10px;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #ea3835, #f89b46);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(234, 56, 53, 0.3);
+        }
+        
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .packages-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .billing-toggle {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .billing-toggle button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1><i class="fas fa-dance me-3"></i>Subscribe to Anchor Dance & Fitness</h1>
+        <p>Choose your perfect dance & fitness journey</p>
+    </div>
+
+    <div class="container-main">
+        <!-- Billing Period Toggle -->
+        <div class="text-center mb-4">
+            <div class="billing-toggle">
+                <button type="button" class="billing-btn active" data-period="monthly">
+                    <i class="fas fa-calendar-alt me-2"></i>Monthly
+                </button>
+                <button type="button" class="billing-btn" data-period="quarterly">
+                    <i class="fas fa-calendar-week me-2"></i>Quarterly
+                    <span class="badge bg-success ms-2">Save More</span>
+                </button>
+                <button type="button" class="billing-btn" data-period="half_yearly">
+                    <i class="fas fa-calendar me-2"></i>Half Yearly
+                    <span class="badge bg-danger ms-2">Best Value</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Packages Container -->
+        <div id="packages-container">
+            <div class="text-center py-5">
+                <div class="spinner-border text-light" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="text-white mt-3">Loading packages...</p>
+            </div>
+        </div>
+
+        <!-- Customer Form -->
+        <div class="customer-form" id="customer-form" style="display: none;">
+            <h3 class="form-section-title">
+                <i class="fas fa-user-circle me-2"></i>Your Information
+            </h3>
+
+            <!-- Selected Package Summary -->
+            <div class="selected-package-summary" id="package-summary" style="display: none;">
+                <div class="summary-title">
+                    <i class="fas fa-check-circle me-2 text-success"></i>Selected Package
+                </div>
+                <div id="summary-content"></div>
+            </div>
+
+            <form id="subscription-form">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="name">
+                                <i class="fas fa-user me-2"></i>Full Name *
+                            </label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="email">
+                                <i class="fas fa-envelope me-2"></i>Email Address *
+                            </label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">
+                        <i class="fas fa-phone me-2"></i>Phone Number
+                    </label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+
+                <input type="hidden" id="selected-package-id" name="package_id">
+
+                <button type="submit" class="submit-btn" id="submit-btn">
+                    <i class="fas fa-credit-card me-2"></i>Proceed to Payment
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Stripe JS -->
+    <script src="https://js.stripe.com/v3/"></script>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Initialize Stripe
+        const stripe = Stripe('pk_live_51QwmJSHHywDstw79wSdoju4fxXD3wHS3m5ymKOFdTj2qNugZllcruQW92P0gg9IDjkXcm0WylMEBuefLWdyYpu2S00QXehoW7m');
+        
+        let allPackages = {};
+        let selectedPackage = null;
+        let currentBillingPeriod = 'monthly';
+
+        // Load packages on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPackages();
+            setupBillingToggle();
+            setupForm();
+        });
+
+        // Load packages from API
+        async function loadPackages() {
+            try {
+                const response = await fetch('get-packages.php');
+                const data = await response.json();
+                
+                if (data.success) {
+                    allPackages = data.packages;
+                    displayPackages(currentBillingPeriod);
+                } else {
+                    showError('Failed to load packages');
+                }
+            } catch (error) {
+                console.error('Error loading packages:', error);
+                showError('Failed to load packages');
+            }
+        }
+
+        // Display packages filtered by billing period
+        function displayPackages(billingPeriod) {
+            const container = document.getElementById('packages-container');
+            container.innerHTML = '';
+
+            const classTypes = ['Yoga', 'Zumba', 'Bollywood', 'Kathak & Semi-Classical'];
+            const icons = {
+                'Yoga': 'fa-spa',
+                'Zumba': 'fa-music',
+                'Bollywood': 'fa-film',
+                'Kathak & Semi-Classical': 'fa-dharmachakra'
+            };
+
+            classTypes.forEach(classType => {
+                if (!allPackages[classType]) return;
+
+                const filteredPackages = allPackages[classType].filter(
+                    pkg => pkg.billing_period === billingPeriod
+                );
+
+                if (filteredPackages.length === 0) return;
+
+                const section = document.createElement('div');
+                section.className = 'class-section';
+                section.innerHTML = `
+                    <div class="class-header">
+                        <div class="class-icon">
+                            <i class="fas ${icons[classType]}"></i>
+                        </div>
+                        <h2>${classType}</h2>
+                    </div>
+                    <div class="packages-grid" id="grid-${classType.replace(/[^a-zA-Z]/g, '')}">
+                    </div>
+                `;
+
+                container.appendChild(section);
+
+                const grid = section.querySelector('.packages-grid');
+                filteredPackages.forEach(pkg => {
+                    grid.appendChild(createPackageCard(pkg));
+                });
+            });
+        }
+
+        // Create package card HTML
+        function createPackageCard(pkg) {
+            const card = document.createElement('div');
+            card.className = 'package-card';
+            card.dataset.packageId = pkg.id;
+            
+            const location = pkg.is_online == 1 ? 'Online' : 'In-Studio';
+            const locationIcon = pkg.is_online == 1 ? 'fa-video' : 'fa-building';
+            
+            card.innerHTML = `
+                <div class="package-type">${location}</div>
+                <div class="package-name">${pkg.plan_type}</div>
+                <div class="package-details">
+                    <div class="package-detail">
+                        <i class="fas ${locationIcon}"></i>
+                        <span>${location} Classes</span>
+                    </div>
+                    <div class="package-detail">
+                        <i class="fas fa-calendar-week"></i>
+                        <span>${pkg.classes_per_week} class(es) per week</span>
+                    </div>
+                    <div class="package-detail">
+                        <i class="fas fa-clock"></i>
+                        <span>${getPeriodText(pkg.billing_period)}</span>
+                    </div>
+                </div>
+                <div class="package-price">
+                    <div class="price-amount">${pkg.total_price.toFixed(2)} ${pkg.currency}</div>
+                    <div class="price-period">per ${getPeriodText(pkg.billing_period)}</div>
+                </div>
+            `;
+
+            card.addEventListener('click', () => selectPackage(pkg, card));
+
+            return card;
+        }
+
+        // Select package
+        function selectPackage(pkg, cardElement) {
+            // Remove previous selection
+            document.querySelectorAll('.package-card').forEach(c => c.classList.remove('selected'));
+            
+            // Add selection to clicked card
+            cardElement.classList.add('selected');
+            
+            selectedPackage = pkg;
+            document.getElementById('selected-package-id').value = pkg.id;
+            
+            // Show and update summary
+            updateSummary();
+            
+            // Show customer form
+            const form = document.getElementById('customer-form');
+            form.style.display = 'block';
+            form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Update summary
+        function updateSummary() {
+            const summary = document.getElementById('package-summary');
+            const content = document.getElementById('summary-content');
+            
+            if (!selectedPackage) {
+                summary.style.display = 'none';
+                return;
+            }
+
+            summary.style.display = 'block';
+            
+            const location = selectedPackage.is_online == 1 ? 'Online' : 'In-Studio';
+            
+            content.innerHTML = `
+                <div class="summary-row">
+                    <span><strong>${selectedPackage.class_type}</strong></span>
+                </div>
+                <div class="summary-row">
+                    <span>${selectedPackage.plan_type}</span>
+                </div>
+                <div class="summary-row">
+                    <span>Location:</span>
+                    <span>${location}</span>
+                </div>
+                <div class="summary-row">
+                    <span>Billing:</span>
+                    <span>${getPeriodText(selectedPackage.billing_period)}</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total Amount:</span>
+                    <span>${selectedPackage.total_price.toFixed(2)} ${selectedPackage.currency}</span>
+                </div>
+            `;
+        }
+
+        // Setup billing period toggle
+        function setupBillingToggle() {
+            document.querySelectorAll('.billing-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.billing-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    currentBillingPeriod = this.dataset.period;
+                    displayPackages(currentBillingPeriod);
+                    
+                    // Reset selection
+                    selectedPackage = null;
+                    document.getElementById('customer-form').style.display = 'none';
+                });
+            });
+        }
+
+        // Setup form submission
+        function setupForm() {
+            document.getElementById('subscription-form').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                if (!selectedPackage) {
+                    alert('Please select a package first');
+                    return;
+                }
+
+                const submitBtn = document.getElementById('submit-btn');
+                const originalText = submitBtn.innerHTML;
+                
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="loading"></span> Processing...';
+
+                try {
+                    const formData = new FormData(this);
+                    const data = {
+                        package_id: formData.get('package_id'),
+                        customer_name: formData.get('name'),
+                        customer_email: formData.get('email'),
+                        customer_phone: formData.get('phone')
+                    };
+
+                    const response = await fetch('create-subscription.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(data)
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        // Redirect to Stripe Checkout
+                        const { error } = await stripe.redirectToCheckout({
+                            sessionId: result.session_id
+                        });
+
+                        if (error) {
+                            throw new Error(error.message);
+                        }
+                    } else {
+                        throw new Error(result.error || 'Failed to create subscription');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('Error: ' + error.message);
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalText;
+                }
+            });
+        }
+
+        // Helper function to get period text
+        function getPeriodText(period) {
+            const periods = {
+                'monthly': 'month',
+                'quarterly': '3 months',
+                'half_yearly': '6 months'
+            };
+            return periods[period] || period;
+        }
+
+        // Show error message
+        function showError(message) {
+            const container = document.getElementById('packages-container');
+            container.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-exclamation-triangle text-warning"></i>
+                    <h3>Error</h3>
+                    <p>${message}</p>
+                    <button class="btn btn-primary" onclick="location.reload()">Retry</button>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
+

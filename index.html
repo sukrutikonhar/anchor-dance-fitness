@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta http-equiv="Last-Modified" content="0" />
+    <meta http-equiv="Cache-Control" content="max-age=0" />
+    <meta name="description" content="Anchor Dance & Fitness - A space that empowers you to move, sweat, and connect. From Bollywood to Yoga, discover your perfect fitness journey with expert trainers." />
+    <meta name="keywords" content="dance fitness, Bollywood, Zumba, Yoga, Kathak, fitness classes, dance studio, workout" />
+    <meta name="author" content="Anchor Dance & Fitness" />
+    <title>Anchor Dance & Fitness - Movement That Transforms</title>
+    <link rel="icon" type="image/x-icon" sizes="45x45" href="favicon.ico" />
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css?v=20250922121724" />
+
+    <style>
+      /* Enhanced button clickability fixes */
+      .hero-cta-btn,
+      .cta-btn {
+        position: relative !important;
+        z-index: 99999 !important;
+        pointer-events: auto !important;
+        cursor: pointer !important;
+        display: inline-block !important;
+        border: none !important;
+        outline: none !important;
+      }
+
+      .hero-buttons {
+        position: relative !important;
+        z-index: 99999 !important;
+        pointer-events: auto !important;
+      }
+
+      /* Ensure no overlapping elements */
+      .hero-section::before,
+      .hero-section::after {
+        pointer-events: none !important;
+      }
+
+      /* Fix any potential overlay issues */
+      .hero-image-carousel {
+        pointer-events: none !important;
+      }
+
+      .hero-image-carousel .carousel-indicators {
+        pointer-events: auto !important;
+      }
+
+      /* Ensure button text is clickable */
+      .btn-text {
+        pointer-events: none !important;
+      }
+
+      /* Restored original btn-gradient styling with proper colors */
+      .btn-gradient {
+        border: none !important;
+        color: white !important;
+        font-weight: 600 !important;
+        padding: 12px 30px !important;
+        border-radius: 50px !important;
+        transition: all 0.3s ease !important;
+        text-transform: uppercase !important;
+        letter-spacing: 1px !important;
+      }
+
+      /* Form validation styles */
+      .form-control.is-invalid {
+        border-color: #dc3545;
+        box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+      }
+
+      .form-control.is-valid {
+        border-color: #198754;
+        box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
+      }
+
+      .form-select.is-invalid {
+        border-color: #dc3545;
+        box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+      }
+
+      .form-select.is-valid {
+        border-color: #198754;
+        box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
+      }
+
+      .invalid-feedback {
+        display: none;
+        width: 100%;
+        margin-top: 0.25rem;
+        font-size: 0.875em;
+        color: #dc3545;
+        font-weight: 500;
+      }
+
+      .form-control.is-invalid ~ .invalid-feedback,
+      .form-select.is-invalid ~ .invalid-feedback,
+      .form-check-input.is-invalid ~ .invalid-feedback {
+        display: block;
+      }
+
+      /* Success and Error message styles */
+      .alert {
+        border: none;
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      }
+
+      .alert-success {
+        background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+        color: #155724;
+        border-left: 4px solid #28a745;
+      }
+
+      .alert-danger {
+        background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+        color: #721c24;
+        border-left: 4px solid #dc3545;
+      }
+
+      .alert h6 {
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+
+      .alert p {
+        margin-bottom: 0;
+        font-size: 0.95rem;
+      }
+
+      .alert i {
+        font-size: 1.25rem;
+      }
+
+      /* Button loading state */
+      .btn-gradient:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+      }
+
+      .btn-spinner {
+        display: inline-block;
+        margin-left: 0.5rem;
+      }
+
+      /* Form field focus states */
+      .form-control:focus,
+      .form-select:focus {
+        border-color: #80bdff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+      }
+
+      /* Modal content adjustments */
+      .modal-body {
+        position: relative;
+      }
+
+      /* Animation for success/error messages */
+      .alert {
+        animation: slideInDown 0.3s ease-out;
+      }
+
+      @keyframes slideInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Critical Instructor Styles - Inline Cache Buster */
+      .trainers-section {
+        background: #1a1a1a !important;
+        padding: 6rem 0 !important;
+        color: #ffffff !important;
+      }
+
+      .instructor-card {
+        background: rgba(255, 255, 255, 0.08) !important;
+        border-radius: 15px !important;
+        overflow: hidden !important;
+        transition: all 0.3s ease !important;
+        height: 100% !important;
+        backdrop-filter: blur(10px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      }
+
+      /* Make rows and columns fill full height for equal image sizes */
+      .instructor-card .row {
+        height: 100% !important;
+      }
+
+      .instructor-card .col-md-5,
+      .instructor-card .col-md-7 {
+        display: flex !important;
+        flex-direction: column !important;
+      }
+
+      .instructor-image {
+        flex: 1 !important;
+        min-height: 200px !important;
+        overflow: hidden !important;
+      }
+
+      .instructor-image img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: center top !important;
+      }
+
+      .instructor-content {
+        padding: 1.5rem !important;
+        flex: 1 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: start !important;
+      }
+
+      .instructor-name {
+        font-size: 1.3rem !important;
+        font-weight: 700 !important;
+        color: #ffffff !important;
+        margin-bottom: 1rem !important;
+        line-height: 1.3 !important;
+      }
+
+      .instructor-tags {
+        display: flex !important;
+        gap: 0.5rem !important;
+        margin-bottom: 1rem !important;
+        flex-wrap: wrap !important;
+      }
+
+      .instructor-tag {
+        background: linear-gradient(to bottom, #ea3835, #f89b46) !important;
+        color: #ffffff !important;
+        padding: 0.3rem 0.8rem !important;
+        border-radius: 20px !important;
+        font-size: 0.8rem !important;
+        font-weight: 600 !important;
+        text-transform: capitalize !important;
+      }
+
+      .instructor-description {
+        color: rgba(255, 255, 255, 0.8) !important;
+        line-height: 1.6 !important;
+        font-size: 0.9rem !important;
+        margin: 0 !important;
+      }
+
+      /* Mobile: Show full image without cropping */
+      @media (max-width: 768px) {
+        .instructor-image img {
+          object-fit: contain !important;
+          object-position: center !important;
+          background: rgba(255, 255, 255, 0.05) !important;
+        }
+
+        .instructor-card .row {
+          flex-direction: column !important;
+        }
+
+        .instructor-card .col-md-5,
+        .instructor-card .col-md-7 {
+          flex: 0 0 auto !important;
+          width: 100% !important;
+        }
+
+        .instructor-content {
+          text-align: center !important;
+        }
+
+        .instructor-tags {
+          justify-content: center !important;
+        }
+      }
+
+      /* Hero Section Height Optimization - Content Driven */
+      .hero-section {
+        min-height: auto !important;
+        padding: 100px 0 3rem 0 !important;
+      }
+
+      @media (max-width: 768px) {
+        .hero-section {
+          min-height: auto !important;
+          padding: 80px 0 2rem 0 !important;
+        }
+        .hero-image-carousel {
+          height: 350px !important;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .hero-section {
+          min-height: auto !important;
+          padding: 70px 0 1.5rem 0 !important;
+        }
+        .hero-image-carousel {
+          height: 300px !important;
+        }
+      }
+
+      /* Gradient Highlight Text */
+      .highlight {
+        background: linear-gradient(to bottom, #ea3835, #ef5634, #f36f36, #f6863c, #f89b46) !important;
+        -webkit-background-clip: text !important;
+        -webkit-text-fill-color: transparent !important;
+        background-clip: text !important;
+        color: #ea3835 !important; /* Fallback */
+        font-weight: 700 !important;
+        position: relative !important;
+      }
+
+      /* Navbar and CTA Gradient Highlights */
+      .navbar-brand .highlight {
+        background: linear-gradient(to bottom, #ea3835, #ef5634, #f36f36, #f6863c, #f89b46) !important;
+        -webkit-background-clip: text !important;
+        -webkit-text-fill-color: transparent !important;
+        background-clip: text !important;
+        color: #ea3835 !important; /* Fallback */
+      }
+
+      .cta-title .highlight {
+        background: linear-gradient(to bottom, #ea3835, #ef5634, #f36f36, #f6863c, #f89b46) !important;
+        -webkit-background-clip: text !important;
+        -webkit-text-fill-color: transparent !important;
+        background-clip: text !important;
+        color: #ea3835 !important; /* Fallback */
+        font-weight: 700 !important;
+      }
+
+      /* Hero CTA Button Inline Styles */
+      .hero-cta-btn {
+        padding: 15px 35px !important;
+        font-size: 18px !important;
+        font-weight: 700 !important;
+        letter-spacing: 1px !important;
+        border-radius: 50px !important;
+        box-shadow: 0 8px 25px rgba(234, 56, 53, 0.4) !important;
+        transition: all 0.4s ease !important;
+        position: relative !important;
+        overflow: hidden !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+        text-transform: uppercase !important;
+        z-index: 9999 !important;
+        cursor: pointer !important;
+        pointer-events: auto !important;
+        user-select: none !important;
+        border: none !important;
+        outline: none !important;
+      }
+
+      .hero-cta-btn:hover {
+        transform: translateY(-3px) scale(1.05) !important;
+        box-shadow: 0 12px 35px rgba(234, 56, 53, 0.5) !important;
+        cursor: pointer !important;
+      }
+
+      .hero-cta-btn .btn-icon {
+        transition: transform 0.3s ease !important;
+        font-size: 16px !important;
+        pointer-events: none !important;
+      }
+
+      .hero-cta-btn .btn-text {
+        pointer-events: none !important;
+      }
+
+      .hero-cta-btn:hover .btn-icon {
+        transform: translateX(3px) scale(1.1) !important;
+      }
+
+      /* Hero Buttons Container Fix */
+      .hero-buttons {
+        position: relative !important;
+        z-index: 9998 !important;
+        pointer-events: auto !important;
+      }
+
+      /* Hero Content Layer Fix */
+      .hero-content,
+      .hero- {
+        position: relative !important;
+        z-index: 999 !important;
+        pointer-events: auto !important;
+      }
+
+      /* Hero Section Background Fix */
+      .hero-section::before {
+        pointer-events: none !important;
+        z-index: 1 !important;
+      }
+
+      /* Hero Image Carousel Fix */
+      .hero-image-carousel {
+        z-index: 2 !important;
+        pointer-events: none !important;
+      }
+
+      /* Additional Button Click Fix */
+      .hero-cta-btn,
+      .hero-cta-btn * {
+        pointer-events: auto !important;
+      }
+
+      .hero-cta-btn:active {
+        transform: translateY(-1px) scale(1.02) !important;
+      }
+
+      /* Ensure hero section doesn't interfere */
+      .hero-section {
+        pointer-events: auto !important;
+      }
+
+      .hero-section .container {
+        position: relative !important;
+        z-index: 10 !important;
+      }
+
+      @media (max-width: 768px) {
+        .hero-cta-btn {
+          padding: 12px 28px !important;
+          font-size: 16px !important;
+          gap: 10px !important;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .hero-cta-btn {
+          padding: 10px 25px !important;
+          font-size: 14px !important;
+          gap: 8px !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <div id="header-placeholder"></div>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6" data-aos="fade-right">
+            <div class="hero-content mt-5 mt-lg-0">
+              <h1 class="hero-title">
+                <span class="title-line-1">ANCHOR</span>
+                <span class="title-line-2">Dance & Fitness</span>
+              </h1>
+              <p class="hero-description text-muted mb-4">Dance with us to express, connect, and celebrate. Let movement build your energy, balance, and confidence, while we create a vibrant community that unites with purpose.</p>
+              <div class="hero-buttons d-flex flex-wrap gap-3 mb-4">
+                <!-- Enhanced Book a Demo Button -->
+                <button type="button" class="btn btn-gradient hero-cta-btn" data-bs-toggle="modal" data-bs-target="#hubspotFormModalDemo" onclick="console.log('Book Demo clicked'); return true;" style="min-height: 50px; min-width: 150px; z-index: 99999 !important">
+                  <span class="btn-text">Book a Class</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6" data-aos="fade-left">
+            <div class="hero-image-carousel">
+              <div class="hero-image active">
+                <img src="assets/images/hero/Banner-01.webp" alt="Dancer performing graceful pose" class="img-fluid" loading="lazy" />
+              </div>
+              <div class="hero-image">
+                <img src="assets/images/hero/Banner-02.webp" alt="Fitness class in action" class="img-fluid" loading="lazy" />
+              </div>
+              <div class="hero-image">
+                <img src="assets/images/hero/Banner-03.webp" alt="Dance studio workout" class="img-fluid" loading="lazy" />
+              </div>
+              <div class="carousel-indicators">
+                <span class="indicator active" data-slide="0"></span>
+                <span class="indicator" data-slide="1"></span>
+                <span class="indicator" data-slide="2"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Class Highlights Section -->
+    <section class="classes-section" id="classes">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h2 class="section-title">Whatever your style, we've got the perfect class to help you feel more alive and stronger than ever.</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="class-card">
+              <img src="assets/images/icons/class-01.webp" alt="Bollywood dance icon" class="img-fluid rounded-circle mb-3 w-50" />
+
+              <h3 class="class-title">Bollywood<br />Dance</h3>
+              <p class="class-description">Unleash your inner star with energetic moves and vibrant music.</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="class-card">
+              <img src="assets/images/icons/class-02.webp" alt="Zumba fitness icon" class="img-fluid rounded-circle mb-3 w-50" />
+              <h3 class="class-title">Zumba</h3>
+              <p class="class-description">Dance your way to fitness with high-energy, fun-filled routines.</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+            <div class="class-card">
+              <img src="assets/images/icons/class-03.webp" alt="Yoga meditation icon" class="img-fluid rounded-circle mb-3 w-50" />
+              <h3 class="class-title">Yoga</h3>
+              <p class="class-description">Find your balance and inner peace through mindful movement.</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="class-card">
+              <img src="assets/images/icons/class-04.webp" alt="Kathak classical dance icon" class="img-fluid rounded-circle mb-3 w-50" />
+              <h3 class="class-title">
+                Kathak &<br />
+                Semi-Classical
+              </h3>
+              <p class="class-description">Experience the grace and storytelling of this classical dance form.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- About Section -->
+    <section class="about-section" id="about">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h2 class="about-title">Moves That Feel Like <span class="highlight">Freedom</span></h2>
+        </div>
+        <div class="row align-items-center">
+          <div class="col-lg-6" data-aos="fade-right">
+            <p class="about-description">At Anchor Dance, movement is celebration. Every class is crafted to let rhythm challenge your body, elevate your spirit, and awaken your energy.</p>
+            <div class="about-cta-section">
+              <p class="revolution-text">This is a Revolution.<br />And we invite you to be a part of it.</p>
+              <!-- Enhanced Move With Us Button -->
+              <button type="button" class="btn btn-gradient hero-cta-btn d-none d-md-inline-block mb-4 mb-md-0" data-bs-toggle="modal" data-bs-target="#hubspotFormModalMove" onclick="console.log('Move With Us clicked'); return true;">MOVE WITH US</button>
+            </div>
+          </div>
+          <div class="col-lg-6 text-center" data-aos="fade-left">
+            <div class="about-video-container">
+              <video autoplay muted loop playsinline class="about-video">
+                <source src="assets/videos/fitness.mov" type="video/mp4" />
+              </video>
+            </div>
+            <!-- <button type="button" class="btn btn-gradient d-block d-md-none mt-4 mx-auto" data-bs-toggle="modal" data-bs-target="#hubspotFormModalMove" onclick="console.log('Move With Us Mobile clicked'); return true;">MOVE WITH US</button> -->
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Vision Section -->
+    <section class="vision-section">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-10">
+            <div class="vision-content text-center">
+              <h2 class="vision-title">Our Vision</h2>
+              <div class="vision-text">
+                <p class="vision-paragraph">We aspire to cultivate a vibrant community where art, wellness, and tradition come together - inviting people of all backgrounds to experience the timeless wisdom of India. Through the harmony of rhythm, movement, and mindfulness, we aim to share Indian dance and yoga with the world - not only as practices of health and creativity, but also as bridges that foster cultural connection and harmony.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trainers Section -->
+    <section class="trainers-section" id="trainers">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h2 class="section-title">Meet Our <span class="highlight">Team</span></h2>
+          <p class="section-subtitle">Passionate instructors who bring energy, skill, and inspiration to every class</p>
+        </div>
+        <div class="row g-4" data-aos="fade-up">
+          <!-- Vinayak -->
+          <div class="col-lg-6 col-md-12">
+            <div class="instructor-card">
+              <div class="row g-0">
+                <div class="col-md-5">
+                  <div class="instructor-image vinayaki">
+                    <img src="assets/images/trainers/vinayakaa.webp" alt="Vinayak Morvekar - Bollywood and Zumba instructor" class="img-fluid" loading="lazy" />
+                  </div>
+                </div>
+                <div class="col-md-7">
+                  <div class="instructor-content">
+                    <h3 class="instructor-name">Vinayak Morvekar</h3>
+                    <div class="instructor-tags">
+                      <span class="instructor-tag">Bollywood</span>
+                      <span class="instructor-tag">Zumba</span>
+                    </div>
+                    <p class="instructor-description">Vinayak brings electrifying energy to every class. His passion for Bollywood Dance and Zumba is contagious, transforming each session into a celebration of movement and rhythm.</p>
+                    <button class="btn btn-outline-primary btn-sm know-more-btn" data-trainer="vinayak">Know More</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Akash -->
+          <div class="col-lg-6 col-md-12">
+            <div class="instructor-card">
+              <div class="row g-0">
+                <div class="col-md-5">
+                  <div class="instructor-image akashi">
+                    <img src="assets/images/trainers/akash-01.webp" alt="Akash More - Hip-Hop instructor" class="img-fluid" loading="lazy" />
+                  </div>
+                </div>
+                <div class="col-md-7">
+                  <div class="instructor-content">
+                    <h3 class="instructor-name">Akash More</h3>
+                    <div class="instructor-tags">
+                      <span class="instructor-tag">Bollywood</span>
+                      <span class="instructor-tag">Zumba</span>
+                    </div>
+                    <p class="instructor-description">Akash's dynamic teaching style and street dance expertise make every class an adventure. He believes dance is the ultimate form of self-expression.</p>
+                    <button class="btn btn-outline-primary btn-sm know-more-btn" data-trainer="akash">Know More</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Nikita -->
+          <div class="col-lg-6 col-md-12">
+            <div class="instructor-card">
+              <div class="row g-0">
+                <div class="col-md-5">
+                  <div class="instructor-image nikitai">
+                    <img src="assets/images/trainers/nikitaa.webp" alt="Nikita Solanki - Yoga and Sound Therapy instructor" class="img-fluid" loading="lazy" />
+                  </div>
+                </div>
+                <div class="col-md-7">
+                  <div class="instructor-content">
+                    <h3 class="instructor-name">Nikita Solanki</h3>
+                    <div class="instructor-tags">
+                      <span class="instructor-tag">Yoga</span>
+                      <span class="instructor-tag">Sound Therapy</span>
+                    </div>
+                    <p class="instructor-description">Nikita combines ancient wisdom with modern techniques. Her mindful approach helps students find strength, flexibility, and inner peace.</p>
+                    <button class="btn btn-outline-primary btn-sm know-more-btn" data-trainer="nikita">Know More</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Sachinthi -->
+          <div class="col-lg-6 col-md-12">
+            <div class="instructor-card">
+              <div class="row g-0">
+                <div class="col-md-5">
+                  <div class="instructor-image sachinthii">
+                    <img src="assets/images/trainers/sachinthi-bandaranayakeii.webp" alt="Sachinthi Bandaranayake - Kathak and Semi-Classical instructor" class="img-fluid" loading="lazy" />
+                  </div>
+                </div>
+                <div class="col-md-7">
+                  <div class="instructor-content">
+                    <h3 class="instructor-name">Sachinthi Bandaranayake</h3>
+                    <div class="instructor-tags">
+                      <span class="instructor-tag">Kathak</span>
+                      <span class="instructor-tag">Semi-Classical</span>
+                    </div>
+                    <p class="instructor-description">Sachinthi brings grace, rhythm, and storytelling to Kathak and semi-classical dance, blending tradition with expression to inspire and connect students to the art form.</p>
+                    <button class="btn btn-outline-primary btn-sm know-more-btn" data-trainer="sachinthi">Know More</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section class="programs-section" id="programs">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h2 class="section-title">Discover your <span class="highlight">Journey</span></h2>
+        </div>
+        <div class="row g-4 mb-5">
+          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="program-card">
+              <img src="assets/images/programs/11-sessions.webp" alt="Group dance class in studio" class="img-fluid" loading="lazy" />
+              <div class="program-title-overlay">
+                <h3 class="program-title">Personal Sessions</h3>
+              </div>
+              <div class="program-hover-overlay">
+                <h3 class="program-title">Personal Sessions</h3>
+                <p class="program-description">Personalized training tailored to your specific goals</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="program-card virtual-group-sessions">
+              <img src="assets/images/programs/program-02.png" alt="Online fitness class" class="img-fluid" loading="lazy" />
+              <div class="program-title-overlay">
+                <h3 class="program-title">Virtual Group Sessions</h3>
+              </div>
+              <div class="program-hover-overlay">
+                <h3 class="program-title">Virtual Group Sessions</h3>
+                <p class="program-description">Connect from home with our live virtual sessions</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+            <div class="program-card studio-group-sessions">
+              <img src="assets/images/programs/program-03.png" alt="Personal training session" class="img-fluid" loading="lazy" />
+              <div class="program-title-overlay">
+                <h3 class="program-title">Studio Group Sessions</h3>
+              </div>
+              <div class="program-hover-overlay">
+                <h3 class="program-title">Studio Group Sessions</h3>
+                <p class="program-description">Join our vibrant community in our state-of-the-art studio</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="program-card workplace-wellness-sessions">
+              <img src="assets/images/programs/workplace-wellness-sessions.webp" alt="Corporate wellness session" class="img-fluid" loading="lazy" />
+              <div class="program-title-overlay">
+                <h3 class="program-title">Workplace Wellness Sessions</h3>
+              </div>
+              <div class="program-hover-overlay">
+                <h3 class="program-title">Workplace Wellness Sessions</h3>
+                <p class="program-description">Bring wellness to your workplace with our workplace programs</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="text-center" data-aos="fade-up">
+          <p class="fs-5 text-muted mb-4">Join us for a class where every move inspires, every rhythm connects, and every moment comes alive.</p>
+          <button type="button" class="btn btn-gradient hero-cta-btn" data-bs-toggle="modal" data-bs-target="#hubspotFormModalSignup" onclick="console.log('Sign Up Today clicked'); return true;">
+            <span class="btn-text">Sign Up Today</span>
+            <span class="btn-icon"><i class="fas fa-arrow-right"></i></span>
+          </button>
+        </div>
+      </div>
+    </section>
+    <!-- CTA Section -->
+    <section class="cta-section" id="cta">
+      <div class="container">
+        <div class="cta-content" data-aos="fade-up">
+          <div class="cta-title-container">
+            <div class="cta-title-decoration">
+              <div class="title-line title-line-left"></div>
+              <h2 class="cta-title">Ready to <span class="highlight">Move</span> with Us?</h2>
+              <div class="title-line title-line-right"></div>
+            </div>
+            <div class="cta-subtitle">Anchor Dance & Fitness is about celebrating movement and people. From beginners to pros, everyone belongs here.</div>
+          </div>
+          <div class="cta-button-container">
+            <!-- Enhanced Join Today Button -->
+            <button type="button" class="btn btn-gradient hero-cta-btn" data-bs-toggle="modal" data-bs-target="#hubspotFormModalJoin" onclick="console.log('Join Today clicked'); return true;">
+              <span class="btn-text">Join Today</span>
+              <span class="btn-icon"><i class="fas fa-arrow-right"></i></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HubSpot Form Modals -->
+    <div class="modal fade" id="hubspotFormModalDemo" tabindex="-1" aria-labelledby="hubspotFormModalDemoLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+        <div class="modal-content form-modal-fixed-height">
+          <div class="modal-header form-modal-header">
+            <h5 class="modal-title form-modal-title" id="hubspotFormModalDemoLabel">Book a Demo</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body form-modal-body">
+            <div id="hubspotFormDemo"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="hubspotFormModalMove" tabindex="-1" aria-labelledby="hubspotFormModalMoveLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+        <div class="modal-content form-modal-fixed-height">
+          <div class="modal-header form-modal-header">
+            <h5 class="modal-title form-modal-title" id="hubspotFormModalMoveLabel">Move With Us</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body form-modal-body">
+            <div id="hubspotFormMove"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="hubspotFormModalJoin" tabindex="-1" aria-labelledby="hubspotFormModalJoinLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+        <div class="modal-content form-modal-fixed-height">
+          <div class="modal-header form-modal-header">
+            <h5 class="modal-title form-modal-title" id="hubspotFormModalJoinLabel">Join Today</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body form-modal-body">
+            <div id="hubspotFormJoin"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="hubspotFormModalSignup" tabindex="-1" aria-labelledby="hubspotFormModalSignupLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+        <div class="modal-content form-modal-fixed-height">
+          <div class="modal-header form-modal-header">
+            <h5 class="modal-title form-modal-title" id="hubspotFormModalSignupLabel">Sign Up Today</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body form-modal-body">
+            <div id="hubspotFormSignup"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <script src="assets/js/script.js?v=20250922121724"></script>
+
+    <script>
+      // Initialize AOS
+      AOS.init({
+        duration: 1000,
+        once: true,
+        offset: 100,
+      });
+
+      // Load header and footer with cache-busting
+      const cacheBuster = "?v=20250922121724";
+      fetch("includes/header.html" + cacheBuster)
+        .then((r) => r.text())
+        .then((d) => {
+          document.getElementById("header-placeholder").innerHTML = d;
+        })
+        .catch((e) => console.error("Header load error:", e));
+
+      fetch("includes/footer.html" + cacheBuster)
+        .then((r) => r.text())
+        .then((d) => {
+          document.getElementById("footer-placeholder").innerHTML = d;
+        })
+        .catch((e) => console.error("Footer load error:", e));
+
+      // Enhanced button click debugging
+      document.addEventListener("DOMContentLoaded", function () {
+        const buttons = document.querySelectorAll(".hero-cta-btn, .cta-btn");
+        buttons.forEach((button) => {
+          button.addEventListener("click", function (e) {
+            console.log("Button clicked:", this.textContent.trim());
+            console.log("Target modal:", this.getAttribute("data-bs-target"));
+          });
+        });
+      });
+    </script>
+
+    <!-- HubSpot Embed - SiteGround Compatible Version -->
+    <script>
+      // SiteGround-compatible HubSpot form loader
+      (function () {
+        // Load HubSpot script dynamically
+        const script = document.createElement("script");
+        script.type = "text/javascript";
+        script.charset = "utf-8";
+        script.async = true;
+        script.src = "https://js.hsforms.net/forms/embed/v2.js";
+
+        script.onload = function () {
+          console.log("HubSpot script loaded successfully");
+          initializeHubSpotForms();
+        };
+
+        script.onerror = function () {
+          console.error("Failed to load HubSpot script");
+          showFormFallback();
+        };
+
+        document.head.appendChild(script);
+
+        function initializeHubSpotForms() {
+          if (typeof hbspt === "undefined") {
+            console.error("HubSpot not available");
+            showFormFallback();
+            return;
+          }
+
+          // Wait a moment for HubSpot to fully initialize
+          setTimeout(function () {
+            try {
+              // Create all forms with error handling
+              createForm("hubspotFormDemo", "Demo");
+              createForm("hubspotFormMove", "Move");
+              createForm("hubspotFormJoin", "Join");
+              createForm("hubspotFormSignup", "Signup");
+
+              console.log("All HubSpot forms created successfully");
+            } catch (error) {
+              console.error("Error creating forms:", error);
+              showFormFallback();
+            }
+          }, 500);
+        }
+
+        function createForm(targetId, formName) {
+          const container = document.getElementById(targetId);
+          if (!container) {
+            console.warn(`Container ${targetId} not found`);
+            return;
+          }
+
+          // Start with empty container - no loading message
+          container.innerHTML = "";
+
+          hbspt.forms.create({
+            region: "na2",
+            portalId: "243844952",
+            formId: "6a590872-659e-4b48-abdf-9bc6003fa3dd",
+            target: `#${targetId}`,
+            onFormReady: function () {
+              console.log(`${formName} form loaded successfully`);
+            },
+            onFormSubmit: function () {
+              console.log(`${formName} form submitted`);
+            },
+            onFormSubmitError: function () {
+              console.error(`${formName} form submission error`);
+            },
+          });
+        }
+
+        function showFormFallback() {
+          const containers = ["hubspotFormDemo", "hubspotFormMove", "hubspotFormJoin", "hubspotFormSignup"];
+          containers.forEach(function (containerId) {
+            const container = document.getElementById(containerId);
+            if (container && container.innerHTML.trim() === "") {
+              container.innerHTML = `
+                <div class="alert alert-info text-center">
+                  <h6><i class="fas fa-info-circle"></i> Contact Form</h6>
+                  <p>Please contact us directly:</p>
+                  <p><strong>Phone:</strong> <a href="tel:+46720284478">+46 720284478</a></p>
+                  <p><strong>Email:</strong> <a href="mailto:info@anchorsports.se">info@anchorsports.se</a></p>
+                </div>
+              `;
+            }
+          });
+        }
+
+        // Fallback timeout
+        setTimeout(function () {
+          if (typeof hbspt === "undefined") {
+            console.warn("HubSpot failed to load after 15 seconds, showing fallback");
+            showFormFallback();
+          }
+        }, 15000);
+      })();
+    </script>
+
+    <!-- Trainer Detail Modals -->
+    <div class="modal fade" id="trainerModal" tabindex="-1" aria-labelledby="trainerModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content trainer-modal-fixed-height">
+          <div class="modal-header trainer-modal-header">
+            <h5 class="modal-title trainer-modal-title" id="trainerModalName"></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body trainer-modal-body">
+            <div class="row">
+              <div class="col-md-4">
+                <img id="trainerModalImage" src="" alt="" class="img-fluid rounded mb-3" />
+                <div id="trainerModalTags" class="mb-3"></div>
+              </div>
+              <div class="col-md-8">
+                <div id="trainerModalDescription" class="mb-4"></div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-12">
+                <h6 class="mb-3">Gallery</h6>
+                <div id="trainerModalGallery" class="row g-2"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

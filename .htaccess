@@ -1,0 +1,156 @@
+# ===== ANCHOR DANCE & FITNESS - .HTACCESS =====
+# Clean URLs and Security Configuration
+
+# Enable rewrite engine
+RewriteEngine On
+
+# Exclude assets, includes, and PHP files from rewriting
+RewriteRule ^assets/ - [L]
+RewriteRule ^includes/ - [L]
+RewriteRule ^.*\.php$ - [L]
+RewriteRule ^.*\.webp$ - [L]
+RewriteRule ^.*\.jpg$ - [L]
+RewriteRule ^.*\.png$ - [L]
+RewriteRule ^.*\.gif$ - [L]
+RewriteRule ^.*\.css$ - [L]
+RewriteRule ^.*\.js$ - [L]
+RewriteRule ^.*\.ico$ - [L]
+
+# Set DirectoryIndex to index.html
+DirectoryIndex index.html
+
+# Redirect .html URLs to clean URLs - but exclude assets and API calls
+RewriteCond %{THE_REQUEST} \s/+(.*)\.html[\s?] [NC]
+RewriteCond %{REQUEST_URI} !^/assets/ [NC]
+RewriteCond %{REQUEST_URI} !^/includes/ [NC]
+RewriteCond %{REQUEST_URI} !form-handler [NC]
+RewriteRule ^ /%1? [R=301,L]
+
+# Handle directory index - redirect /dance-fitness/index to /dance-fitness/
+RewriteCond %{THE_REQUEST} \s/+dance-fitness/index[\s?] [NC]
+RewriteRule ^ /dance-fitness/? [R=301,L]
+
+# Internal rewrite for clean URLs - exclude assets, includes, and form handlers
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !\.html$
+RewriteCond %{REQUEST_URI} !^/assets/ [NC]
+RewriteCond %{REQUEST_URI} !^/includes/ [NC]
+RewriteCond %{REQUEST_URI} !form-handler [NC]
+RewriteCond %{REQUEST_URI} !\.php$ [NC]
+RewriteCond %{REQUEST_URI} !\.webp$ [NC]
+RewriteCond %{REQUEST_URI} !\.jpg$ [NC]
+RewriteCond %{REQUEST_URI} !\.png$ [NC]
+RewriteCond %{REQUEST_URI} !\.css$ [NC]
+RewriteCond %{REQUEST_URI} !\.js$ [NC]
+RewriteRule ^([^/]+)/?$ $1.html [L]
+
+# Security Headers
+<IfModule mod_headers.c>
+    # Prevent clickjacking
+    Header always append X-Frame-Options SAMEORIGIN
+    
+    # Prevent MIME type sniffing
+    Header set X-Content-Type-Options nosniff
+    
+    # Enable XSS protection
+    Header set X-XSS-Protection "1; mode=block"
+    
+    # Referrer Policy
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    
+    # Content Security Policy - Relaxed for SiteGround + HubSpot compatibility
+    Header set Content-Security-Policy "default-src 'self' 'unsafe-inline' 'unsafe-eval' data: https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https: data:; style-src 'self' 'unsafe-inline' https: data:; img-src 'self' data: https:; connect-src 'self' https: data:; frame-src 'self' https:; font-src 'self' https: data:;"
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/xml
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE application/xhtml+xml
+    AddOutputFilterByType DEFLATE application/rss+xml
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/x-javascript
+</IfModule>
+
+# Browser Caching - UPDATED FOR CACHE BUSTING
+<IfModule mod_expires.c>
+    ExpiresActive On
+    
+    # HTML files - No caching to prevent cache issues
+    ExpiresByType text/html "access plus 0 seconds"
+    
+    # CSS and JS with versioning can have longer cache times
+    ExpiresByType text/css "access plus 1 day"
+    ExpiresByType application/javascript "access plus 1 day"
+    ExpiresByType application/x-javascript "access plus 1 day"
+    ExpiresByType text/javascript "access plus 1 day"
+    
+    # Images can have longer cache times
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/jpg "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/gif "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+    ExpiresByType font/woff "access plus 1 month"
+    ExpiresByType font/woff2 "access plus 1 month"
+</IfModule>
+
+# Additional Cache Control Headers
+<IfModule mod_headers.c>
+    # Force revalidation of HTML files
+    <FilesMatch "\.(html|htm)$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
+        Header unset ETag
+        FileETag None
+    </FilesMatch>
+    
+    # CSS and JS files with version parameters
+    <FilesMatch "\.(css|js)$">
+        Header set Cache-Control "public, max-age=86400, must-revalidate"
+        Header set Vary "Accept-Encoding"
+    </FilesMatch>
+    
+    # Images
+    <FilesMatch "\.(png|jpg|jpeg|gif|webp|svg|ico)$">
+        Header set Cache-Control "public, max-age=2592000"
+        Header set Vary "Accept-Encoding"
+    </FilesMatch>
+</IfModule>
+
+# Prevent access to sensitive files
+<Files "*.log">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "form-handler.php">
+    Order allow,deny
+    Allow from all
+</Files>
+
+# Custom Error Pages
+ErrorDocument 404 /404.html
+ErrorDocument 500 /500.html
+
+# Force HTTPS (uncomment when SSL is configured)
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Prevent directory browsing
+Options -Indexes
+
+# Protect against hotlinking
+RewriteCond %{HTTP_REFERER} !^$
+RewriteCond %{HTTP_REFERER} !^https?://(www\.)?anchordancefitness\.com [NC]
+RewriteRule \.(jpg|jpeg|png|gif|webp)$ - [F]
+
+# Redirect www to non-www (optional)
+# RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
+# RewriteRule ^(.*)$ https://%1/$1 [R=301,L]

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stripe Payment - Anchor Dance & Fitness</title>
+    <!-- No CSP - Clean implementation -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .payment-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        .payment-header {
+            background: linear-gradient(135deg, #ea3835, #f89b46);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .payment-header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .payment-header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .payment-body {
+            padding: 40px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #ea3835;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(234, 56, 53, 0.1);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .pricing-summary {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            border: 2px solid #e1e5e9;
+        }
+        
+        .pricing-summary h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 18px;
+            text-align: center;
+        }
+        
+        .pricing-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding: 10px 0;
+            border-bottom: 1px solid #e1e5e9;
+        }
+        
+        .pricing-item:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            font-size: 18px;
+            color: #ea3835;
+            padding-top: 20px;
+            margin-top: 10px;
+            border-top: 2px solid #ea3835;
+        }
+        
+        .btn-payment {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #ea3835, #f89b46);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-payment:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(234, 56, 53, 0.3);
+        }
+        
+        .btn-payment:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .status-message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+        
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .status-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .payment-body {
+                padding: 30px 20px;
+            }
+            
+            .payment-header {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="payment-container">
+        <div class="payment-header">
+            <h1>Class Registration</h1>
+            <p>Anchor Dance & Fitness</p>
+        </div>
+        
+        <div class="payment-body">
+            <form id="paymentForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="customerName">Full Name *</label>
+                        <input type="text" id="customerName" name="customer_name" value="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerEmail">Email Address *</label>
+                        <input type="email" id="customerEmail" name="customer_email" value="john@example.com" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="customerPhone">Phone Number *</label>
+                        <input type="tel" id="customerPhone" name="customer_phone" value="+1234567890" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="classType">Class Type *</label>
+                        <select id="classType" name="class_type" required onchange="updatePricing()">
+                            <option value="" selected disabled>Select a class</option>
+                            <optgroup label="Online Classes">
+                                <option value="bollywood-online" data-price="200">Bollywood (Online) - ₹200</option>
+                                <option value="zumba-online" data-price="200">Zumba (Online) - ₹200</option>
+                                <option value="yoga-online" data-price="200">Yoga (Online) - ₹200</option>
+                            </optgroup>
+                            <optgroup label="Studio Classes">
+                                <option value="bollywood-studio" data-price="550">Bollywood (Studio) - ₹550</option>
+                                <option value="zumba-studio" data-price="550">Zumba (Studio) - ₹550</option>
+                                <option value="kathak-studio" data-price="550">Kathak & Classical (Studio) - ₹550</option>
+                                <option value="yoga-studio" data-price="550">Yoga (Studio) - ₹550</option>
+                            </optgroup>
+                            <optgroup label="Monthly Packages">
+                                <option value="yoga-zumba-online" data-price="550">Yoga Online / Zumba (Online) - ₹550</option>
+                                <option value="yoga-zumba-studio" data-price="800">Yoga Studio / Zumba (Studio) - ₹800</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="pricing-summary" id="pricingSummary" style="display: none;">
+                    <h3>Payment Summary</h3>
+                    <div class="pricing-item">
+                        <span>Class Fee:</span>
+                        <span id="classFee">₹0</span>
+                    </div>
+                    <div class="pricing-item">
+                        <span>VAT (6%):</span>
+                        <span id="vatAmount">₹0</span>
+                    </div>
+                    <div class="pricing-item">
+                        <span>Total Amount:</span>
+                        <span id="totalAmount">₹0</span>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-payment" id="paymentBtn">
+                    Proceed to Payment
+                </button>
+            </form>
+            
+            <div id="statusMessage" class="status-message"></div>
+        </div>
+    </div>
+
+    <!-- Stripe Script -->
+    <script src="https://js.stripe.com/v3/"></script>
+    
+    <script>
+        // Initialize Stripe
+        let stripe;
+        let stripeLoaded = false;
+        
+        // Check if Stripe loaded successfully
+        function checkStripe() {
+            if (typeof Stripe === 'undefined') {
+                showStatus('Stripe failed to load. Please refresh the page.', 'error');
+                return false;
+            } else {
+                stripe = Stripe('pk_test_51QvutSFSvUAvN8F3RDlD6HPoYVhEz3y9LzIFT9jlVrWRSjaDWgv8fanIi0FcxzpHJspEKmvppATvBG3hRwrucg7o001lLp8Zko');
+                stripeLoaded = true;
+                showStatus('Payment system ready!', 'success');
+                return true;
+            }
+        }
+        
+        // Show status message
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('statusMessage');
+            statusDiv.textContent = message;
+            statusDiv.className = `status-message status-${type}`;
+            statusDiv.style.display = 'block';
+            
+            // Auto-hide success messages after 3 seconds
+            if (type === 'success') {
+                setTimeout(() => {
+                    statusDiv.style.display = 'none';
+                }, 3000);
+            }
+        }
+        
+        // Update pricing based on selected class
+        function updatePricing() {
+            const classSelect = document.getElementById('classType');
+            const selectedOption = classSelect.options[classSelect.selectedIndex];
+            const pricingSummary = document.getElementById('pricingSummary');
+            
+            if (selectedOption.value) {
+                const basePrice = parseInt(selectedOption.dataset.price);
+                const vatRate = 0.06; // 6% VAT
+                const vatAmount = Math.round(basePrice * vatRate);
+                const totalAmount = basePrice + vatAmount;
+                
+                document.getElementById('classFee').textContent = `₹${basePrice}`;
+                document.getElementById('vatAmount').textContent = `₹${vatAmount}`;
+                document.getElementById('totalAmount').textContent = `₹${totalAmount}`;
+                
+                pricingSummary.style.display = 'block';
+            } else {
+                pricingSummary.style.display = 'none';
+            }
+        }
+        
+        // Form submission handler
+        document.getElementById('paymentForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            if (!stripeLoaded) {
+                showStatus('Payment system not ready. Please refresh the page.', 'error');
+                return;
+            }
+            
+            const submitBtn = document.getElementById('paymentBtn');
+            const originalText = submitBtn.innerHTML;
+            
+            // Disable button and show loading
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="loading"></span>Processing...';
+            
+            try {
+                // Get form data
+                const formData = new FormData(this);
+                const classSelect = document.getElementById('classType');
+                const selectedOption = classSelect.options[classSelect.selectedIndex];
+                const finalPrice = parseInt(selectedOption.dataset.price);
+                
+                showStatus('Creating payment session...', 'info');
+                
+                // Create payment session
+                const response = await fetch('create-stripe-session.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        amount: finalPrice * 100, // Final amount in paise (no additional VAT)
+                        currency: 'inr',
+                        customer_name: formData.get('customer_name'),
+                        customer_email: formData.get('customer_email'),
+                        customer_phone: formData.get('customer_phone'),
+                        class_type: selectedOption.text,
+                        class_value: selectedOption.value,
+                        class_price: finalPrice,
+                        total_amount: finalPrice
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`Server error: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                if (data.error) {
+                    throw new Error(data.error);
+                }
+                
+                if (!data.session_id) {
+                    throw new Error('No session ID received from server');
+                }
+                
+                showStatus('Redirecting to Stripe...', 'info');
+                
+                // Redirect to Stripe Checkout
+                const { error } = await stripe.redirectToCheckout({
+                    sessionId: data.session_id
+                });
+                
+                if (error) {
+                    throw new Error(error.message);
+                }
+                
+            } catch (error) {
+                console.error('Payment error:', error);
+                showStatus(`Payment failed: ${error.message}`, 'error');
+            } finally {
+                // Reset button
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+            }
+        });
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkStripe();
+        });
+    </script>
+</body>
+</html>

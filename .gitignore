@@ -1,0 +1,51 @@
+# Dependencies
+vendor/
+node_modules/
+
+# Logs
+*.log
+php_errorlog
+contact_submissions.log
+local_email_log.json
+
+# Environment and config
+config.php
+.env
+.env.local
+
+# Cache
+*.cache
+cache-buster.php
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*.zip
+*.bak
+
+# Database
+*.sql
+*.db
+*.sqlite
+
+# Test files
+payment-test.html
+test-mail.php
+
+# Large media files
+assets/videos/*.mov
+*.mov
+*.mp4
+*.avi

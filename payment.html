@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+  <head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+
+    <meta http-equiv="Pragma" content="no-cache" />
+
+    <meta http-equiv="Expires" content="0" />
+
+    <meta http-equiv="Last-Modified" content="0" />
+
+    <meta http-equiv="Cache-Control" content="max-age=0" />
+
+    <!-- Content Security Policy - Temporarily relaxed for testing -->
+    <!-- <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://js.hsforms.net https://js-na2.hsforms.net https://js.stripe.com https://checkout.stripe.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://js.hsforms.net https://js-na2.hsforms.net https://forms-na2.hsforms.com https://hubspot-forms-static-embed-na2.s3.amazonaws.com https://api.hsforms.com https://api.hsappstatic.net https://js.stripe.com https://api.stripe.com https://checkout.stripe.com; img-src 'self' data: https:; frame-src 'self' https://js.stripe.com https://checkout.stripe.com; object-src 'none'; base-uri 'self';" /> -->
+
+    <meta name="description" content="Anchor Dance & Fitness - A space that empowers you to move, sweat, and connect. From Bollywood to Yoga, discover your perfect fitness journey with expert trainers." />
+
+    <meta name="keywords" content="dance fitness, Bollywood, Zumba, Yoga, Kathak, fitness classes, dance studio, workout" />
+
+    <meta name="author" content="Anchor Dance & Fitness" />
+
+    <title>Anchor Dance & Fitness - Movement That Transforms</title>
+
+    <link rel="icon" type="image/x-icon" sizes="45x45" href="favicon.ico" />
+
+    <!-- Bootstrap CSS -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Swiper CSS -->
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- Google Fonts -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- AOS Animation Library -->
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+
+    <link rel="stylesheet" href="assets/css/style.css?v=20250922121724" />
+
+
+
+    <style>
+
+      /* Enhanced button clickability fixes */
+
+      .hero-cta-btn,
+
+      .cta-btn {
+
+        position: relative !important;
+
+        z-index: 99999 !important;
+
+        pointer-events: auto !important;
+
+        cursor: pointer !important;
+
+        display: inline-block !important;
+
+        border: none !important;
+
+        outline: none !important;
+
+      }
+
+
+
+      .hero-buttons {
+
+        position: relative !important;
+
+        z-index: 99999 !important;
+
+        pointer-events: auto !important;
+
+      }
+
+
+
+      /* Ensure no overlapping elements */
+
+      .hero-section::before,
+
+      .hero-section::after {
+
+        pointer-events: none !important;
+
+      }
+
+
+
+      /* Fix any potential overlay issues */
+
+      .hero-image-carousel {
+
+        pointer-events: none !important;
+
+      }
+
+
+
+      .hero-image-carousel .carousel-indicators {
+
+        pointer-events: auto !important;
+
+      }
+
+
+
+      /* Ensure button text is clickable */
+
+      .btn-text {
+
+        pointer-events: none !important;
+
+      }
+
+
+
+      /* Restored original btn-gradient styling with proper colors */
+
+      .btn-gradient {
+
+        border: none !important;
+
+        color: white !important;
+
+        font-weight: 600 !important;
+
+        padding: 12px 30px !important;
+
+        border-radius: 50px !important;
+
+        transition: all 0.3s ease !important;
+
+        text-transform: uppercase !important;
+
+        letter-spacing: 1px !important;
+
+      }
+
+
+
+      /* Form validation styles */
+
+      .form-control.is-invalid {
+
+        border-color: #dc3545;
+
+        box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+
+      }
+
+
+
+      .form-control.is-valid {
+
+        border-color: #198754;
+
+        box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
+
+      }
+
+
+
+      .form-select.is-invalid {
+
+        border-color: #dc3545;
+
+        box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+
+      }
+
+
+
+      .form-select.is-valid {
+
+        border-color: #198754;
+
+        box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
+
+      }
+
+      /* Custom dropdown styling to match input fields */
+      .form-select {
+        height: calc(1.5em + 0.75rem + 2px) !important;
+        padding: 0.375rem 0.75rem !important;
+        font-size: 1rem !important;
+        font-weight: 400 !important;
+        line-height: 1.5 !important;
+        color: #212529 !important;
+        background-color: #fff !important;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m1 6 7 7 7-7'/%3e%3c/svg%3e") !important;
+        background-repeat: no-repeat !important;
+        background-position: right 0.75rem center !important;
+        background-size: 16px 12px !important;
+        border: 1px solid #ced4da !important;
+        border-radius: 0.375rem !important;
+        transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out !important;
+        appearance: none !important;
+      }
+
+      .form-select:focus {
+        border-color: #86b7fe !important;
+        outline: 0 !important;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25) !important;
+      }
+
+
+
+      .invalid-feedback {
+
+        display: none;
+
+        width: 100%;
+
+        margin-top: 0.25rem;
+
+        font-size: 0.875em;
+
+        color: #dc3545;
+
+        font-weight: 500;
+
+      }
+
+
+
+      .form-control.is-invalid ~ .invalid-feedback,
+
+      .form-select.is-invalid ~ .invalid-feedback,
+
+      .form-check-input.is-invalid ~ .invalid-feedback {
+
+        display: block;
+
+      }
+
+
+
+      /* Success and Error message styles */
+
+      .alert {
+
+        border: none;
+
+        border-radius: 12px;
+
+        padding: 1.5rem;
+
+        margin-bottom: 1.5rem;
+
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+
+      }
+
+
+
+      .alert-success {
+
+        background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+
+        color: #155724;
+
+        border-left: 4px solid #28a745;
+
+      }
+
+
+
+      .alert-danger {
+
+        background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+
+        color: #721c24;
+
+        border-left: 4px solid #dc3545;
+
+      }
+
+
+
+      .alert h6 {
+
+        font-weight: 600;
+
+        margin-bottom: 0.5rem;
+
+      }
+
+
+
+      .alert p {
+
+        margin-bottom: 0;
+
+        font-size: 0.95rem;
+
+      }
+
+
+
+      .alert i {
+
+        font-size: 1.25rem;
+
+      }
+
+
+
+      /* Button loading state */
+
+      .btn-gradient:disabled {
+
+        opacity: 0.7;
+
+        cursor: not-allowed;
+
+      }
+
+
+
+      .btn-spinner {
+
+        display: inline-block;
+
+        margin-left: 0.5rem;
+
+      }
+
+
+
+      /* Form field focus states */
+
+      .form-control:focus,
+
+      .form-select:focus {
+
+        border-color: #80bdff;
+
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+
+      }
+
+
+
+      /* Modal content adjustments */
+
+      .modal-body {
+
+        position: relative;
+
+      }
+
+
+
+      /* Animation for success/error messages */
+
+      .alert {
+
+        animation: slideInDown 0.3s ease-out;
+
+      }
+
+
+
+      @keyframes slideInDown {
+
+        from {
+
+          opacity: 0;
+
+          transform: translateY(-20px);
+
+        }
+
+        to {
+
+          opacity: 1;
+
+          transform: translateY(0);
+
+        }
+
+      }
+
+
+
+      /* Critical Instructor Styles - Inline Cache Buster */
+
+      .trainers-section {
+
+        background: #1a1a1a !important;
+
+        padding: 6rem 0 !important;
+
+        color: #ffffff !important;
+
+      }
+
+
+
+      .instructor-card {
+
+        background: rgba(255, 255, 255, 0.08) !important;
+
+        border-radius: 15px !important;
+
+        overflow: hidden !important;
+
+        transition: all 0.3s ease !important;
+
+        height: 100% !important;
+
+        backdrop-filter: blur(10px) !important;
+
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+
+      }
+
+
+
+      /* Make rows and columns fill full height for equal image sizes */
+
+      .instructor-card .row {
+
+        height: 100% !important;
+
+      }
+
+
+
+      .instructor-card .col-md-5,
+
+      .instructor-card .col-md-7 {
+
+        display: flex !important;
+
+        flex-direction: column !important;
+
+      }
+
+
+
+      .instructor-image {
+
+        flex: 1 !important;
+
+        min-height: 200px !important;
+
+        overflow: hidden !important;
+
+      }
+
+
+
+      .instructor-image img {
+
+        width: 100% !important;
+
+        height: 100% !important;
+
+        object-fit: cover !important;
+
+        object-position: center top !important;
+
+      }
+
+
+
+      .instructor-content {
+
+        padding: 1.5rem !important;
+
+        flex: 1 !important;
+
+        display: flex !important;
+
+        flex-direction: column !important;
+
+        justify-content: start !important;
+
+      }
+
+
+
+      .instructor-name {
+
+        font-size: 1.3rem !important;
+
+        font-weight: 700 !important;
+
+        color: #ffffff !important;
+
+        margin-bottom: 1rem !important;
+
+        line-height: 1.3 !important;
+
+      }
+
+
+
+      .instructor-tags {
+
+        display: flex !important;
+
+        gap: 0.5rem !important;
+
+        margin-bottom: 1rem !important;
+
+        flex-wrap: wrap !important;
+
+      }
+
+
+
+      .instructor-tag {
+
+        background: linear-gradient(to bottom, #ea3835, #f89b46) !important;
+
+        color: #ffffff !important;
+
+        padding: 0.3rem 0.8rem !important;
+
+        border-radius: 20px !important;
+
+        font-size: 0.8rem !important;
+
+        font-weight: 600 !important;
+
+        text-transform: capitalize !important;
+
+      }
+
+
+
+      .instructor-description {
+
+        color: rgba(255, 255, 255, 0.8) !important;
+
+        line-height: 1.6 !important;
+
+        font-size: 0.9rem !important;
+
+        margin: 0 !important;
+
+      }
+
+
+
+      /* Mobile: Show full image without cropping */
+
+      @media (max-width: 768px) {
+
+        .instructor-image img {
+
+          object-fit: contain !important;
+
+          object-position: center !important;
+
+          background: rgba(255, 255, 255, 0.05) !important;
+
+        }
+
+
+
+        .instructor-card .row {
+
+          flex-direction: column !important;
+
+        }
+
+
+
+        .instructor-card .col-md-5,
+
+        .instructor-card .col-md-7 {
+
+          flex: 0 0 auto !important;
+
+          width: 100% !important;
+
+        }
+
+
+
+        .instructor-content {
+
+          text-align: center !important;
+
+        }
+
+
+
+        .instructor-tags {
+
+          justify-content: center !important;
+
+        }
+
+      }
+
+
+
+      /* Hero Section Height Optimization - Content Driven */
+
+      .hero-section {
+
+        min-height: auto !important;
+
+        padding: 100px 0 3rem 0 !important;
+
+      }
+
+
+
+      @media (max-width: 768px) {
+
+        .hero-section {
+
+          min-height: auto !important;
+
+          padding: 80px 0 2rem 0 !important;
+
+        }
+
+        .hero-image-carousel {
+
+          height: 350px !important;
+
+        }
+
+      }
+
+
+
+      @media (max-width: 480px) {
+
+        .hero-section {
+
+          min-height: auto !important;
+
+          padding: 70px 0 1.5rem 0 !important;
+
+        }
+
+        .hero-image-carousel {
+
+          height: 300px !important;
+
+        }
+
+      }
+
+
+
+      /* Gradient Highlight Text */
+
+      .highlight {
+
+        background: linear-gradient(to bottom, #ea3835, #ef5634, #f36f36, #f6863c, #f89b46) !important;
+
+        -webkit-background-clip: text !important;
+
+        -webkit-text-fill-color: transparent !important;
+
+        background-clip: text !important;
+
+        color: #ea3835 !important; /* Fallback */
+
+        font-weight: 700 !important;
+
+        position: relative !important;
+
+      }
+
+
+
+      /* Navbar and CTA Gradient Highlights */
+
+      .navbar-brand .highlight {
+
+        background: linear-gradient(to bottom, #ea3835, #ef5634, #f36f36, #f6863c, #f89b46) !important;
+
+        -webkit-background-clip: text !important;
+
+        -webkit-text-fill-color: transparent !important;
+
+        background-clip: text !important;
+
+        color: #ea3835 !important; /* Fallback */
+
+      }
+
+
+
+      .cta-title .highlight {
+
+        background: linear-gradient(to bottom, #ea3835, #ef5634, #f36f36, #f6863c, #f89b46) !important;
+
+        -webkit-background-clip: text !important;
+
+        -webkit-text-fill-color: transparent !important;
+
+        background-clip: text !important;
+
+        color: #ea3835 !important; /* Fallback */
+
+        font-weight: 700 !important;
+
+      }
+
+
+
+      /* Hero CTA Button Inline Styles */
+
+      .hero-cta-btn {
+
+        padding: 15px 35px !important;
+
+        font-size: 18px !important;
+
+        font-weight: 700 !important;
+
+        letter-spacing: 1px !important;
+
+        border-radius: 50px !important;
+
+        box-shadow: 0 8px 25px rgba(234, 56, 53, 0.4) !important;
+
+        transition: all 0.4s ease !important;
+
+        position: relative !important;
+
+        overflow: hidden !important;
+
+        display: inline-flex !important;
+
+        align-items: center !important;
+
+        gap: 12px !important;
+
+        text-transform: uppercase !important;
+
+        z-index: 9999 !important;
+
+        cursor: pointer !important;
+
+        pointer-events: auto !important;
+
+        user-select: none !important;
+
+        border: none !important;
+
+        outline: none !important;
+
+      }
+
+
+
+      .hero-cta-btn:hover {
+
+        transform: translateY(-3px) scale(1.05) !important;
+
+        box-shadow: 0 12px 35px rgba(234, 56, 53, 0.5) !important;
+
+        cursor: pointer !important;
+
+      }
+
+
+
+      .hero-cta-btn .btn-icon {
+
+        transition: transform 0.3s ease !important;
+
+        font-size: 16px !important;
+
+        pointer-events: none !important;
+
+      }
+
+
+
+      .hero-cta-btn .btn-text {
+
+        pointer-events: none !important;
+
+      }
+
+
+
+      .hero-cta-btn:hover .btn-icon {
+
+        transform: translateX(3px) scale(1.1) !important;
+
+      }
+
+
+
+      /* Hero Buttons Container Fix */
+
+      .hero-buttons {
+
+        position: relative !important;
+
+        z-index: 9998 !important;
+
+        pointer-events: auto !important;
+
+      }
+
+
+
+      /* Hero Content Layer Fix */
+
+      .hero-content,
+
+      .hero- {
+
+        position: relative !important;
+
+        z-index: 999 !important;
+
+        pointer-events: auto !important;
+
+      }
+
+
+
+      /* Hero Section Background Fix */
+
+      .hero-section::before {
+
+        pointer-events: none !important;
+
+        z-index: 1 !important;
+
+      }
+
+
+
+      /* Hero Image Carousel Fix */
+
+      .hero-image-carousel {
+
+        z-index: 2 !important;
+
+        pointer-events: none !important;
+
+      }
+
+
+
+      /* Additional Button Click Fix */
+
+      .hero-cta-btn,
+
+      .hero-cta-btn * {
+
+        pointer-events: auto !important;
+
+      }
+
+
+
+      .hero-cta-btn:active {
+
+        transform: translateY(-1px) scale(1.02) !important;
+
+      }
+
+
+
+      /* Ensure hero section doesn't interfere */
+
+      .hero-section {
+
+        pointer-events: auto !important;
+
+      }
+
+
+
+      .hero-section .container {
+
+        position: relative !important;
+
+        z-index: 10 !important;
+
+      }
+
+
+
+      @media (max-width: 768px) {
+
+        .hero-cta-btn {
+
+          padding: 12px 28px !important;
+
+          font-size: 16px !important;
+
+          gap: 10px !important;
+
+        }
+
+      }
+
+
+
+      @media (max-width: 480px) {
+
+        .hero-cta-btn {
+
+          padding: 10px 25px !important;
+
+          font-size: 14px !important;
+
+          gap: 8px !important;
+
+        }
+
+      }
+
+    </style>
+
+  </head>
+
+  <body>
+
+    <!-- Header -->
+
+    <div id="header-placeholder"></div>
+
+
+
+    
+    
+  <section class="payment-signup-section hero-section">
+    <div class="container mt-5 mb-5">
+      <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-8">
+          <div class="card shadow">
+            <div class="card-body">
+              <h4 class="card-title mb-4 text-center">Register for a Class</h4>
+              <form id="payment-signup-form">
+                <div class="row mb-3">
+                  <div class="col-md-6">
+                    <label for="formName" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="formName" name="name" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="formEmail" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="formEmail" name="email" required>
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <div class="col-md-6">
+                    <label for="formPhone" class="form-label">Phone Number</label>
+                    <input type="tel" class="form-control" id="formPhone" name="phone" required pattern="[0-9+\s()-]{7,}">
+                  </div>
+                  <div class="col-md-6">
+                    <label for="billingMode" class="form-label">Payment Type</label>
+                     <select class="form-select" id="billingMode" name="billing_mode" required onchange="updateClassOptions()">
+                       <option value="" selected disabled>Select payment type</option>
+                       <option value="monthly">Monthly Subscription</option>
+                       <option value="quarterly">Quarterly Subscription (3 Months)</option>
+                       <option value="halfyearly">Half-Yearly Subscription (6 Months)</option>
+                     </select>
+                  </div>
+                 </div>
+                 
+                 <div class="row mb-3">
+                  <div class="col-md-12">
+                    <label for="formClass" class="form-label">Select Class</label>
+                     <select class="form-select" id="formClass" name="class" required disabled>
+                       <option value="" selected disabled>First select payment type</option>
+                     </select>
+                  </div>
+                 </div>
+                 
+                 <div class="text-center mt-4">
+                   <button type="submit" class="btn btn-primary btn-sm" id="submit-btn">Proceed to Payment</button>
+                 </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+    <!-- Footer -->
+
+    <div id="footer-placeholder"></div>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+
+      // Initialize AOS
+
+      AOS.init({
+
+        duration: 1000,
+
+        once: true,
+
+        offset: 100,
+
+      });
+
+
+
+      // Load header and footer with cache-busting
+
+      const cacheBuster = "?v=20250922121724";
+
+      fetch("includes/header.html" + cacheBuster)
+
+        .then((r) => r.text())
+
+        .then((d) => {
+
+          document.getElementById("header-placeholder").innerHTML = d;
+
+        })
+
+        .catch((e) => console.error("Header load error:", e));
+
+
+
+      fetch("includes/footer.html" + cacheBuster)
+
+        .then((r) => r.text())
+
+        .then((d) => {
+
+          document.getElementById("footer-placeholder").innerHTML = d;
+
+        })
+
+        .catch((e) => console.error("Footer load error:", e));
+
+
+
+      // Enhanced button click debugging
+
+      document.addEventListener("DOMContentLoaded", function () {
+
+        const buttons = document.querySelectorAll(".hero-cta-btn, .cta-btn");
+
+        buttons.forEach((button) => {
+
+          button.addEventListener("click", function (e) {
+
+            console.log("Button clicked:", this.textContent.trim());
+
+            console.log("Target modal:", this.getAttribute("data-bs-target"));
+
+          });
+
+        });
+
+      });
+
+    </script>
+
+     <!-- Scripts -->
+
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+     <!-- Stripe Integration Scripts -->
+     <script src="https://js.stripe.com/v3/"></script>
+
+
+
+    
+
+
+    
+
+     <!-- Stripe Integration Scripts -->
+     <script>
+       // Check if Stripe is loaded
+       if (typeof Stripe === 'undefined') {
+         console.error('Stripe is not loaded. Please check your internet connection and try again.');
+         alert('Payment system is not available. Please refresh the page and try again.');
+       }
+       
+       // Initialize Stripe with your publishable key
+       const stripe = Stripe('pk_live_51QwmJSHHywDstw79wSdoju4fxXD3wHS3m5ymKOFdTj2qNugZllcruQW92P0gg9IDjkXcm0WylMEBuefLWdyYpu2S00QXehoW7m'); // Replace with your actual publishable key
+       
+      // Class packages data
+      const classPackages = {
+        onetime: [
+          { name: 'Bollywood (Online)', value: 'bollywood-online', price: 200, currency: 'SEK' },
+          { name: 'Zumba (Online)', value: 'zumba-online', price: 200, currency: 'SEK' },
+          { name: 'Yoga (Online)', value: 'yoga-online', price: 200, currency: 'SEK' },
+          // { name: 'Kathak & Semi-Classical (Online)', value: 'kathak-online', price: 200, currency: 'SEK' },
+          { name: 'Bollywood (Studio)', value: 'bollywood-studio', price: 550, currency: 'SEK' },
+          { name: 'Zumba (Studio)', value: 'zumba-studio', price: 550, currency: 'SEK' },
+          { name: 'Yoga (Studio)', value: 'yoga-studio', price: 550, currency: 'SEK' },
+          { name: 'Kathak & Semi-Classical (Studio)', value: 'kathak-studio', price: 550, currency: 'SEK' }
+        ],
+        monthly: [
+          { name: 'Yoga (Online - 1 class/week)', value: 'yoga-online-1', price: 200, currency: 'SEK', packageId: 1 },
+          { name: 'Yoga (Online - 3 classes/week)', value: 'yoga-online-3', price: 500, currency: 'SEK', packageId: 4 },
+          { name: 'Zumba (Online - 1 class/week)', value: 'zumba-online-1', price: 200, currency: 'SEK', packageId: 13 },
+          { name: 'Zumba (Online - 3 classes/week)', value: 'zumba-online-3', price: 500, currency: 'SEK', packageId: 16 },
+          { name: 'Bollywood (Online - 1 class/week)', value: 'bollywood-online-1', price: 200, currency: 'SEK', packageId: 25 },
+          // { name: 'Kathak & Semi-Classical (Online - 1 class/week)', value: 'kathak-online-1', price: 200, currency: 'SEK', packageId: 31 },
+          { name: 'Yoga (Studio - 1 class/week)', value: 'yoga-studio-1', price: 500, currency: 'SEK', packageId: 7 },
+          { name: 'Yoga (Studio - 3 classes/week)', value: 'yoga-studio-3', price: 800, currency: 'SEK', packageId: 10 },
+          { name: 'Zumba (Studio - 1 class/week)', value: 'zumba-studio-1', price: 500, currency: 'SEK', packageId: 19 },
+          { name: 'Zumba (Studio - 3 classes/week)', value: 'zumba-studio-3', price: 800, currency: 'SEK', packageId: 22 },
+          { name: 'Bollywood (Studio - 1 class/week)', value: 'bollywood-studio-1', price: 550, currency: 'SEK', packageId: 28 },
+          { name: 'Kathak & Semi-Classical (Studio - 1 class/week)', value: 'kathak-studio-1', price: 550, currency: 'SEK', packageId: 34 }
+        ],
+        quarterly: [
+          { name: 'Yoga (Online - 1 class/week)', value: 'yoga-online-1', price: 550, currency: 'SEK', packageId: 2 },
+          { name: 'Yoga (Online - 3 classes/week)', value: 'yoga-online-3', price: 1350, currency: 'SEK', packageId: 5 },
+          { name: 'Zumba (Online - 1 class/week)', value: 'zumba-online-1', price: 550, currency: 'SEK', packageId: 14 },
+          { name: 'Zumba (Online - 3 classes/week)', value: 'zumba-online-3', price: 1350, currency: 'SEK', packageId: 17 },
+          { name: 'Bollywood (Online - 1 class/week)', value: 'bollywood-online-1', price: 550, currency: 'SEK', packageId: 26 },
+          // { name: 'Kathak & Semi-Classical (Online - 1 class/week)', value: 'kathak-online-1', price: 550, currency: 'SEK', packageId: 32 },
+          { name: 'Yoga (Studio - 1 class/week)', value: 'yoga-studio-1', price: 1350, currency: 'SEK', packageId: 8 },
+          { name: 'Yoga (Studio - 3 classes/week)', value: 'yoga-studio-3', price: 2250, currency: 'SEK', packageId: 11 },
+          { name: 'Zumba (Studio - 1 class/week)', value: 'zumba-studio-1', price: 1350, currency: 'SEK', packageId: 20 },
+          { name: 'Zumba (Studio - 3 classes/week)', value: 'zumba-studio-3', price: 2250, currency: 'SEK', packageId: 23 },
+          { name: 'Bollywood (Studio - 1 class/week)', value: 'bollywood-studio-1', price: 1500, currency: 'SEK', packageId: 29 },
+          { name: 'Kathak & Semi-Classical (Studio - 1 class/week)', value: 'kathak-studio-1', price: 1500, currency: 'SEK', packageId: 35 }
+        ],
+        halfyearly: [
+          { name: 'Yoga (Online - 1 class/week)', value: 'yoga-online-1', price: 1050, currency: 'SEK', packageId: 3 },
+          { name: 'Yoga (Online - 3 classes/week)', value: 'yoga-online-3', price: 2500, currency: 'SEK', packageId: 6 },
+          { name: 'Zumba (Online - 1 class/week)', value: 'zumba-online-1', price: 1050, currency: 'SEK', packageId: 15 },
+          { name: 'Zumba (Online - 3 classes/week)', value: 'zumba-online-3', price: 2500, currency: 'SEK', packageId: 18 },
+          { name: 'Bollywood (Online - 1 class/week)', value: 'bollywood-online-1', price: 1050, currency: 'SEK', packageId: 27 },
+          // { name: 'Kathak & Semi-Classical (Online - 1 class/week)', value: 'kathak-online-1', price: 1050, currency: 'SEK', packageId: 33 },
+          { name: 'Yoga (Studio - 1 class/week)', value: 'yoga-studio-1', price: 2500, currency: 'SEK', packageId: 9 },
+          { name: 'Yoga (Studio - 3 classes/week)', value: 'yoga-studio-3', price: 4000, currency: 'SEK', packageId: 12 },
+          { name: 'Zumba (Studio - 1 class/week)', value: 'zumba-studio-1', price: 2500, currency: 'SEK', packageId: 21 },
+          { name: 'Zumba (Studio - 3 classes/week)', value: 'zumba-studio-3', price: 4000, currency: 'SEK', packageId: 24 },
+          { name: 'Bollywood (Studio - 1 class/week)', value: 'bollywood-studio-1', price: 2800, currency: 'SEK', packageId: 30 },
+          { name: 'Kathak & Semi-Classical (Studio - 1 class/week)', value: 'kathak-studio-1', price: 2800, currency: 'SEK', packageId: 36 }
+        ]
+      };
+      
+      // Update class options based on billing mode
+      function updateClassOptions() {
+        const billingMode = document.getElementById('billingMode').value;
+        const classSelect = document.getElementById('formClass');
+        //const billingNote = document.getElementById('billingNote');
+        
+        // Clear current options
+        classSelect.innerHTML = '<option value="" selected disabled>Select a class</option>';
+        
+        if (!billingMode) {
+          classSelect.disabled = true;
+          billingNote.style.display = 'none';
+          return;
+        }
+        
+        // Enable class select
+        classSelect.disabled = false;
+        
+        // Show subscription note for subscription modes
+        // if (billingMode !== 'onetime') {
+        //   billingNote.style.display = 'block';
+        // } else {
+        //   billingNote.style.display = 'none';
+        // }
+        
+        // Add class options
+        const packages = classPackages[billingMode];
+        packages.forEach(pkg => {
+          const option = document.createElement('option');
+          option.value = pkg.value;
+          option.textContent = `${pkg.name} - ${pkg.price} ${pkg.currency}`;
+          option.dataset.price = pkg.price;
+          option.dataset.currency = pkg.currency;
+          option.dataset.packageId = pkg.packageId || '';
+          option.dataset.billingMode = billingMode;
+          classSelect.appendChild(option);
+        });
+      }
+       
+       // Form submission handler
+       document.getElementById('payment-signup-form').addEventListener('submit', async function(e) {
+         e.preventDefault();
+         
+         // Check if Stripe is available
+         if (typeof Stripe === 'undefined') {
+           alert('Payment system is not available. Please refresh the page and try again.');
+           return;
+         }
+         
+         const submitBtn = document.getElementById('submit-btn');
+         const originalText = submitBtn.textContent;
+         
+         // Disable button and show loading
+         submitBtn.disabled = true;
+         submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Processing...';
+         
+         try {
+          // Get form data
+          const formData = new FormData(this);
+          const billingMode = document.getElementById('billingMode').value;
+          const classSelect = document.getElementById('formClass');
+          const selectedOption = classSelect.options[classSelect.selectedIndex];
+          const finalPrice = parseInt(selectedOption.dataset.price);
+          const packageId = selectedOption.dataset.packageId;
+          
+          // Check if this is a subscription
+          if (billingMode === 'onetime') {
+            // CREATE SUBSCRIPTION
+            const response = await fetch('create-subscription.php', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                package_id: packageId,
+                customer_name: formData.get('name'),
+                customer_email: formData.get('email'),
+                customer_phone: formData.get('phone')
+              })
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+              // Redirect to Stripe Checkout
+              const { error } = await stripe.redirectToCheckout({
+                sessionId: result.session_id
+              });
+              
+              if (error) {
+                throw new Error(error.message);
+              }
+            } else {
+              throw new Error(result.error || 'Failed to create subscription');
+            }
+            return;
+          }
+          
+          // ONE-TIME PAYMENT
+          const currency = selectedOption.dataset.currency.toLowerCase(); // 'sek'
+          const response = await fetch('create-payment-intent.php', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              amount: finalPrice * 100, // Final amount in öre (SEK cents)
+              currency: currency,
+              customer_name: formData.get('name'),
+              customer_email: formData.get('email'),
+              customer_phone: formData.get('phone'),
+              packageType: billingMode,
+              class_type: selectedOption.text,
+              class_value: selectedOption.value
+            })
+          });
+           
+           const { client_secret } = await response.json();
+           
+           // Redirect to Stripe Checkout
+           const { error } = await stripe.redirectToCheckout({
+             sessionId: client_secret // This is the session ID from backend
+           });
+           
+           if (error) {
+             console.error('Error:', error);
+             alert('Payment failed. Please try again.');
+             // Reset button
+             submitBtn.disabled = false;
+             submitBtn.textContent = originalText;
+           }
+           
+         } catch (error) {
+           console.error('Error:', error);
+           alert('An error occurred. Please try again.');
+           // Reset button
+           submitBtn.disabled = false;
+           submitBtn.textContent = originalText;
+         }
+       });
+     </script>
+
+
+  </body>
+
+</html>
+
